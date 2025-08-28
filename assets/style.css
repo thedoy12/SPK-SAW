@@ -1,0 +1,227 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  display: flex;
+}
+.container {
+  display: flex;
+  width: 100%;
+}
+.sidebar {
+  width: 250px;
+  background: #4a47a3;
+  color: #fff;
+  height: 100%;
+  padding: 20px;
+}
+.sidebar h2 {
+  font-size: 20px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+.sidebar .menu-item {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.sidebar .menu-item li {
+  margin-bottom: 15px;
+  position: relative;
+}
+.sidebar .menu-item a {
+  text-decoration: none;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  border-radius: 5px;
+  transition: 0.3s;
+}
+.sidebar .menu-item a:hover {
+  background: #6a67ce;
+}
+/* Styling untuk Dropdown */
+/* Styling untuk dropdown */
+/* Mengatur dropdown agar lebar penuh */
+.dropdown {
+  position: relative;
+  width: 100%;
+}
+
+/* Styling tombol utama (menu utama) */
+.sidebar .menu-item a {
+  width: 90%;
+  display: block;
+  padding: 12px;
+  text-align: left;
+  background: #4a47a3; /* Warna utama */
+  color: white;
+  border-radius: 5px;
+  transition: background 0.3s ease;
+}
+
+/* Efek hover menu utama */
+.sidebar .menu-item a:hover {
+  background: #6a67ce;
+}
+
+/* Mengatur submenu agar tidak tumpang tindih */
+.submenu {
+  display: none; /* Default submenu tersembunyi */
+  list-style: none;
+  background: #4a47a3; /* Samakan dengan warna utama */
+  padding: 5px;
+  border-radius: 5px;
+}
+
+/* Styling submenu agar terlihat lebih rapi */
+.submenu li {
+  margin: 5px 0;
+  padding: 0;
+}
+
+/* Styling submenu link */
+.submenu a {
+  display: block;
+  padding: 10px 15px;
+  color: black; /* Warna teks hitam agar kontras */
+  background: white; /* Kotak submenu putih */
+  text-decoration: none;
+  border-radius: 5px;
+  margin: 5px; /* Jarak antar item submenu */
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Efek hover submenu */
+.submenu a:hover {
+  background-color: #dcdcdc; /* Warna abu-abu terang saat hover */
+}
+
+/* Menampilkan submenu ketika menu utama diklik */
+.menu-item.active .submenu {
+  display: block;
+}
+
+.main-content {
+  flex: 1;
+  background: #f6f8ff;
+  padding: 20px;
+}
+.main-content h1 {
+  font-size: 24px;
+  color: #333;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+#dashboard {
+  background-color: #f6f8ff;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+#dashboard-title {
+  font-size: 24px;
+  color: #34495e;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* Chart container styling */
+#chart-container {
+  margin-top: 30px;
+}
+
+#chart-header {
+  font-size: 1.8rem;
+  color: #34495e;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+#chart-description {
+  font-size: 1.1rem;
+  color: #555;
+  line-height: 1.8;
+  margin-bottom: 15px;
+  text-align: justify;
+}
+
+#example-header {
+  font-size: 1.6rem;
+  color: #34495e;
+  margin-top: 20px;
+  margin-bottom: 15px;
+}
+
+#example-description {
+  font-size: 1.1rem;
+  color: #555;
+  margin-bottom: 15px;
+}
+
+/* Styling for the list of criteria */
+#criteria-list {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+/* Table styling */
+#supplier-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+#supplier-table th,
+#supplier-table td {
+  padding: 12px;
+  text-align: center;
+  border: 1px solid #ddd;
+}
+
+#supplier-table th {
+  background-color: rgb(0, 107, 179);
+  color: white;
+  font-size: 1.2rem;
+}
+
+#supplier-table td {
+  background-color: #ecf0f1;
+  font-size: 1rem;
+}
+
+/* Styling for step sections */
+#step-1-header,
+#step-2-header,
+#step-3-header {
+  font-size: 1.6rem;
+  color: #34495e;
+  margin-top: 30px;
+  margin-bottom: 15px;
+}
+
+#step-1-description,
+#step-2-description,
+#step-3-description {
+  font-size: 1.1rem;
+  color: #555;
+  line-height: 1.8;
+}
+
+/* Styling for lists in each step */
+#normalization-list,
+#final-score-list {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #555;
+  margin-left: 20px;
+}

@@ -1,0 +1,108 @@
+Harga 
+260-300 kurang baik
+220-250 baik
+190-210 sangat baik
+
+kualitas
+grade c/3 kurang baik
+grade b/2 baik
+grade a/1 sangat baik
+
+
+Waktu pengiriman
+4-5 hari kurang baik
+2-3 hari baik
+1 hari/hari H sangat baik
+
+konsistensi pasokan
+Kurang Baik
+
+Pasokan sering terlambat lebih dari 3 kali dalam sebulan.s
+Volume pasokan sering kurang dari permintaan.
+
+
+Baik
+
+Pasokan terlambat maksimal 1-2 kali dalam sebulan.
+Volume pasokan cukup konsisten sesuai permintaan.
+
+
+Sangat Baik
+
+Pasokan selalu tepat waktu tanpa keterlambatan.
+Volume pasokan selalu sesuai atau lebih dari permintaan.
+
+    - Tambah Kolom Database Sesuai Yang Ada Di Proses.php Pada Table SAW_Alternative
+    - Koneksi Setiap Script Ke Database Supaya Bisa Simpen Database
+    - Kasih Perintah Di PROSES.PHP File TSB Mau Di Input/Ditampilkan
+
+data_suplier.php | Tambahin Buat Ambil Data Dari Database - Pake Script Koneksi Di proses.php
+hasil.php | Tambahin Buat Ambil Data Dari Database - Pake Script Koneksi Di proses.php
+index.php | Tambahin Buat Input Data Dari Database - Pake Script Koneksi Di proses.php
+laporan.php | Tambahin Buat Ambil Data Dari Database - Pake Script Koneksi Di proses.php
+proses.php | Bikin Algoritma Database Input Dan Output Biar Bisa Saling Koneksi Antara Script Sama Database
+
+saya ingin Ketika data di input dan data akan masuk ke data base, lalu data di proses dan di tampilakan pada hasil perhitungan
+dan seluruh data yang supliier akan di tampilakan pada data supplier.
+hasil seluruh perhitungannya akan di tampilakkan pada laporan untuk setiap perhtitungan.
+setiap penampilan data saya ingin data tersebut di ambil langsung dari data base.
+dan untuk bagian kriteria saya ingin nama nama kriteria dapat di edit atau di ubah.
+berikan saya file data base yang relvan dengan yang saya mau.
+
+saya ingin setiap user harus memasukan kreiteria, jadi setiap user mempunyai kriteria yang berbeda setiap login
+kenapa saat user baru registrasi, data data yang ada sebelumnya masih ada, seharusnya tidak ada.
+
+
+
+
+Dari struktur database yang kamu berikan, sistem **SAW** yang kamu buat sudah cukup rapi dan terstruktur dengan baik. Berikut adalah analisis terkait dampak **penambahan kriteria** terhadap sistem:  
+
+---
+
+## **Analisis Penambahan Kriteria**
+1. **Tabel yang Terpengaruh**  
+   - **`saw_criterias`** → Ini adalah tabel utama yang menyimpan daftar kriteria.
+   - **`saw_evaluations`** → Ini adalah tabel yang menyimpan nilai evaluasi berdasarkan kriteria.  
+   - **`saw_results`** → Hasil perhitungan yang bergantung pada kriteria.
+
+2. **Dampak pada Database & Program**
+   **✅ Tidak Merusak Database**, karena:  
+   - **Tabel `saw_criterias` memiliki AUTO_INCREMENT** → Kriteria baru akan memiliki `id_criteria` unik tanpa mengganggu kriteria lama.
+   - **Tabel `saw_evaluations` menggunakan composite primary key (`id_alternative`, `id_criteria`)** → Setiap alternatif harus memiliki nilai untuk kriteria baru.
+
+   **⚠️ Namun, ada beberapa hal yang perlu diperhatikan:**
+   - **Setiap alternatif yang sudah ada harus memiliki nilai untuk kriteria baru.**  
+     → Jika tidak, mungkin terjadi error saat mengambil data dari tabel `saw_evaluations`.  
+   - **Total bobot harus dikontrol.**  
+     → Jika bobot total tidak dijaga (misalnya lebih dari 1.0 atau 100%), hasil SAW bisa menjadi tidak valid.
+   - **Perhitungan ulang di `saw_results`**  
+     → Perubahan jumlah kriteria akan memengaruhi perhitungan normalisasi dan peringkat.
+
+---
+
+## **Solusi Agar Program Tidak Error**
+1. **Tambahkan Data ke `saw_evaluations` Secara Otomatis**  
+   - Setelah menambahkan kriteria baru ke `saw_criterias`, kamu harus **memastikan semua alternatif memiliki nilai untuk kriteria tersebut**.  
+   - Bisa dilakukan dengan menambahkan data default ke `saw_evaluations`.  
+
+   Contoh Query untuk Menambahkan Data Evaluasi Default:
+   ```sql
+   INSERT INTO saw_evaluations (id_alternative, id_criteria, value)
+   SELECT id_alternative, (SELECT MAX(id_criteria) FROM saw_criterias), 0
+   FROM saw_alternatives;
+   ```
+   📝 **Fungsi Query Ini:**  
+   - Mengambil `id_criteria` terbaru (kriteria baru).
+   - Menambahkan entri default (`value = 0`) untuk semua alternatif yang ada.
+
+2. **Kontrol Bobot Kriteria**  
+   - Jika kamu menambah kriteria, pastikan total bobot tetap **1.0 (100%)**.
+   - Bisa dilakukan dengan menampilkan total bobot di form input atau **membuat validasi** agar bobot tetap sesuai.
+
+3. **Perhitungan Ulang di `saw_results`**  
+   - Setelah menambah kriteria, **jalankan kembali perhitungan SAW** agar hasil tetap akurat.
+
+---
+
+## **Kesimpulan**
+🔹 **Penambahan kriteria tidak akan merusak database, tetapi perlu ada penyesuaian otomatis dalam evaluasi dan bobot agar program tetap berjalan dengan benar.** 🚀
